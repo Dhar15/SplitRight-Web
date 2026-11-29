@@ -484,14 +484,14 @@
             <section class="section download-section">
                 <div class="download-content">
                     <h2>Install SplitRight</h2>
-                    <p>Get started with effortless bill splitting today. Available for Android and iOS.</p>
+                    <p>Get started with effortless bill splitting today. Available for Android only.</p>
                     
                     <div class="expo-note">
-                        💡 The link will redirect you to an Expo dashboard, please click on "Install" to begin the installation
+                        Tapping Install downloads the APK directly. Open it from your notifications or Downloads folder to install.
                     </div>
                     
                     <div class="download-buttons">
-                        <button class="install-btn" onclick="redirectToExpo()">
+                        <button class="install-btn" onclick="downloadApk()">
                             📱 Install APK
                         </button>
                         <button class="qr-btn" onclick="showQRModal()">
@@ -503,8 +503,8 @@
                         <h3>📋 Installation Instructions</h3>
                         <ul>
                             <li><strong>Step 1:</strong> Click the "Install APK" button or scan the QR code from your camera app.</li>
-                            <li><strong>Step 2:</strong> You'll be redirected to the Expo dashboard in your browser.</li>
-                            <li><strong>Step 3:</strong> On the Expo page, click the "Install" button to download the app.</li>
+                            <li><strong>Step 2:</strong> The APK file downloads to your phone.</li>
+                            <li><strong>Step 3:</strong> Open the downloaded file and tap "Install".</li>
                             <li><strong>Step 4:</strong> For Android: Enable "Install from unknown sources" if prompted.</li>
                             <li><strong>Step 5:</strong> Grant camera permissions when you first open the app for bill scanning.</li>
                         </ul>
@@ -540,15 +540,15 @@
                         <small>Use the install button instead</small>
                     </div>
                 </div>
-                <p>Point your phone's camera at the QR code to open the Expo dashboard directly</p>
+                <p>Point your phone's camera at the QR code to download the app directly</p>
             </div>
         </div>
     </div>
 
     <script>
         const CONFIG = {
-            expoUrl: "https://expo.dev/accounts/kingofthefall15/projects/splitright/builds/3821b5f1-97f4-402c-a1f4-c3c6e33e5c7f", 
-            qrCodeImageUrl: "images/expo-qr-code.png"
+            expoUrl: "https://github.com/Dhar15/SplitRight-Web/releases/latest/download/splitright.apk", 
+            qrCodeImageUrl: "images/apk-qr-code.png"
         };
 
         // DOM Content Loaded Event
@@ -566,26 +566,19 @@
             handleResourceErrors();
         }
 
-        // Redirect to Expo dashboard
-        function redirectToExpo() {
+        // Start APK download directly from GitHub Releases
+        function downloadApk() {
+            console.log('[SplitRight] Install clicked, APK URL:', CONFIG.apkUrl);
             try {
-                // Show loading notification
-                showNotification('Redirecting to Expo dashboard...', 'info');
-                
-                // Track redirect event
+                showNotification('Starting download...', 'info');
                 trackExpoRedirect();
-                
-                // Open Expo URL in new tab
-                window.open(CONFIG.expoUrl, '_blank');
-                
-                // Show success message after short delay
+                window.location.href = CONFIG.apkUrl;
                 setTimeout(() => {
-                    showNotification('Please click "Install" on the Expo page to download the app.', 'success');
+                    showNotification('Download started. Open the APK from your notifications or Downloads folder to install.', 'success');
                 }, 1000);
-                
             } catch (error) {
-                console.error('Redirect failed:', error);
-                showNotification('Redirect failed. Please try again or contact support.', 'error');
+                console.error('[SplitRight] Download failed:', error);
+                showNotification('Download failed. Please try again.', 'error');
             }
         }
 
@@ -836,7 +829,7 @@
         window.copyToClipboard = copyToClipboard;
         window.showQRModal = showQRModal;
         window.hideQRModal = hideQRModal;
-        window.redirectToExpo = redirectToExpo;
+        window.downloadApk = downloadApk;
     </script>
 </body>
 </html>
