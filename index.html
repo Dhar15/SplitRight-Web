@@ -492,10 +492,10 @@
                     
                     <div class="download-buttons">
                         <button class="install-btn" onclick="downloadApk()">
-                            📱 Install APK
+                            Install APK
                         </button>
                         <button class="qr-btn" onclick="showQRModal()">
-                            📷 Scan QR Code
+                            Scan QR Code
                         </button>
                     </div>
 
@@ -534,7 +534,7 @@
             </div>
             <div class="modal-body">
                 <div class="qr-code-container">
-                    <img id="qrCodeImage" src="images/expo-qr-code.png" alt="Install SplitRight QR Code" onerror="this.style.display='none'; document.getElementById('qrError').style.display='block';">
+                    <img id="qrCodeImage" src="images/apk-qr-code.png" alt="Install SplitRight QR Code" onerror="this.style.display='none'; document.getElementById('qrError').style.display='block';">
                     <div id="qrError" style="display: none; padding: 2rem; text-align: center; color: #666;">
                         QR Code not available<br>
                         <small>Use the install button instead</small>
@@ -547,7 +547,7 @@
 
     <script>
         const CONFIG = {
-            expoUrl: "https://github.com/Dhar15/SplitRight-Web/releases/latest/download/splitright.apk", 
+            apkUrl: "https://github.com/Dhar15/SplitRight-Web/releases/latest/download/splitright.apk", 
             qrCodeImageUrl: "images/apk-qr-code.png"
         };
 
@@ -760,7 +760,7 @@
             // Update content based on device
             if (device.isIOS) {
                 if (downloadSection) {
-                    downloadSection.innerHTML = 'Get started with effortless bill splitting today. Works great on iOS!';
+                    downloadSection.innerHTML = 'This app is currently available for Android only.';
                 }
             } else if (device.isAndroid) {
                 if (downloadSection) {
